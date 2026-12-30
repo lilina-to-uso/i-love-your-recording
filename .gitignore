@@ -1,6 +1,5 @@
 # ── 빌드 산출물 (CI에서 생성) ──
 _site/
-reviews/index.json
 
 # ── 비밀 정보 ──
 .pwd

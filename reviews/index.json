@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sasha",
+    "title": "サーシャ",
+    "original_artist": "ゆずひこ",
+    "cover_artist": "",
+    "date": "2026-12-18",
+    "thumb": "https://c-cf.cdn.smule.com/rs-s78/arr/4d/0b/2d8b10ef-5d7b-438e-a7a7-1b9ce69b5459.jpg",
+    "locked": true
+  },
+  {
+    "id": "ghost-type",
+    "title": "俺ゴーストタイプ",
+    "original_artist": "syudou",
+    "cover_artist": "",
+    "date": "2026-09-24",
+    "thumb": "https://c-cf.cdn.smule.com/smule-gg-uw1-s-5/sing/performance/cover/44/8e/a578ab93-50f5-458c-98cb-b1c87727134f.jpg",
+    "locked": true
+  }
+]
