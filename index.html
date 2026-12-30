@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>ⓣⓐⓚⓐⓡⓐⓜⓞⓝⓞ</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <!-- 닉네임용 글꼴 대체: 마루미냐에 없는 글자는 Zen Maru Gothic (둥근 고딕) 으로 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/transition.js"></script>
+</head>
+<body class="index-page">
+  <!-- review.html 과 같은 그리드: 모바일 한 칸 / PC 왼쪽·오른쪽 두 칸 -->
+  <main class="index-container">
+    <div class="index-grid">
+      <!-- 왼쪽 칸: 프로필 (profile/profile.png, profile/profile.json) -->
+      <section class="index-stage profile">
+        <button id="profile-pic" class="profile-pic" type="button" aria-label="프로필 사진">
+          <img src="profile/profile.png" alt="" draggable="false">
+        </button>
+        <div class="profile-head">
+          <h1 id="profile-name" class="profile-name"></h1>
+          <!-- profile.json 의 account.x / account.smule / account.litlink 가 있는 것만 보임 -->
+          <nav class="profile-links" aria-label="링크">
+            <a id="link-x" class="profile-link" target="_blank" rel="noopener" aria-label="X (트위터)" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>
+            </a>
+            <a id="link-smule" class="profile-link" target="_blank" rel="noopener" aria-label="Smule" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3.2v12.3a3.3 3.3 0 1 1-2-3V7.6l-8 1.9v8a3.3 3.3 0 1 1-2-3V6.3c0-.5.3-.9.8-1l10-2.4c.6-.1 1.2.3 1.2 1z"/></svg>
+            </a>
+            <a id="link-lit" class="profile-link" target="_blank" rel="noopener" aria-label="lit.link" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9C1.2 8.2 3.1 4.6 6.6 4.3c2-.2 3.8.9 5.4 2.8 1.6-1.9 3.4-3 5.4-2.8 3.5.3 5.4 3.9 4 7.2-1.9 4.4-9.4 9-9.4 9z"/></svg>
+            </a>
+          </nav>
+        </div>
+        <p id="profile-desc" class="profile-desc" aria-live="polite"></p>
+      </section>
+
+      <!-- 오른쪽 칸: 리뷰 목록 -->
+      <section class="index-side">
+        <!-- 목록이 스크롤되어도 판 위쪽에 고정 -->
+        <div class="side-head">
+          <svg class="side-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9C1.2 8.2 3.1 4.6 6.6 4.3c2-.2 3.8.9 5.4 2.8 1.6-1.9 3.4-3 5.4-2.8 3.5.3 5.4 3.9 4 7.2-1.9 4.4-9.4 9-9.4 9z"/></svg>
+          <h2 class="side-title">たからものへのてがみ</h2>
+        </div>
+        <p id="status" class="status">불러오는 중…</p>
+        <ul id="review-list" class="review-list"></ul>
+      </section>
+    </div>
+    <footer class="site-footer">© 2026 · lovingly yours, lilina</footer>
+  </main>
+
+  <script type="module" src="js/index.js"></script>
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

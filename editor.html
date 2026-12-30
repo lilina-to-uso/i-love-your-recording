@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>리뷰 작성 · ⓣⓐⓚⓐⓡⓐⓜⓞⓝⓞ</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/transition.js"></script>
+</head>
+<body class="review-page editor-page">
+  <div id="backdrop" class="backdrop" aria-hidden="true">
+    <div id="backdrop-img" class="backdrop-img"></div>
+  </div>
+
+  <main class="editor-container">
+    <nav><a class="back" href="./">← takaramono</a></nav>
+
+    <div class="editor">
+      <!-- 왼쪽: 정보 입력 + 플레이어 -->
+      <div class="editor-main">
+        <h1 class="editor-title">리뷰 작성</h1>
+
+        <form id="meta-form" class="form" autocomplete="off">
+          <label class="field field-wide">
+            <span>제목</span>
+            <input name="title" type="text" placeholder="곡 제목">
+          </label>
+          <label class="field field-wide">
+            <span>Smule URL</span>
+            <input name="target-url" type="url" placeholder="https://www.smule.com/recording/...">
+          </label>
+          <label class="field field-wide">
+            <span>m4a URL <b>*</b></span>
+            <input name="audio" type="url" placeholder="https://c-cf.cdn.smule.com/.../xxx.m4a" required>
+          </label>
+          <label class="field field-wide">
+            <span>썸네일 URL <b>*</b></span>
+            <input name="thumb-url" type="url" placeholder="https://c-cf.cdn.smule.com/.../xxx.jpg" required>
+          </label>
+          <label class="field">
+            <span>원곡 아티스트</span>
+            <input name="original_artist" type="text">
+          </label>
+          <label class="field">
+            <span>부른 사람</span>
+            <input name="cover_artist" type="text">
+          </label>
+          <label class="field">
+            <span>날짜</span>
+            <input name="date" type="date">
+          </label>
+          <label class="field">
+            <span>배경색</span>
+            <span class="color-field">
+              <input id="bgr-picker" type="color" value="#1c1f2b" aria-label="배경색 고르기">
+              <input name="bgr-color" type="text" placeholder="#1c1f2b" pattern="#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})">
+            </span>
+          </label>
+          <div class="field field-wide">
+            <span>리뷰 구간 <em class="field-note">비우면 처음부터 / 끝까지</em></span>
+            <span class="range-field">
+              <input name="range-start" type="text" inputmode="decimal" placeholder="시작 (예: 0:30.5)" aria-label="구간 시작"
+                     pattern="\d+(:\d{1,2}){0,2}(\.\d+)?">
+              <button class="mini-btn" type="button" data-range-now="range-start" disabled>현재 위치</button>
+              <em>~</em>
+              <input name="range-end" type="text" inputmode="decimal" placeholder="끝 (예: 3:12)" aria-label="구간 끝"
+                     pattern="\d+(:\d{1,2}){0,2}(\.\d+)?">
+              <button class="mini-btn" type="button" data-range-now="range-end" disabled>현재 위치</button>
+            </span>
+          </div>
+          <label class="field">
+            <span>잠금 비밀번호</span>
+            <input id="lock-password" type="password" placeholder="비우면 전체 공개" autocomplete="new-password">
+          </label>
+          <label class="field">
+            <span>파일 이름</span>
+            <span class="file-field"><input name="filename" type="text" value="review" pattern="[\w-]+"><em>.json</em></span>
+          </label>
+        </form>
+
+        <div class="form-actions">
+          <button id="load-btn" class="pill pill-primary" type="button" disabled>Load</button>
+          <label class="pill">
+            JSON 열기
+            <input id="open-file" type="file" accept="application/json,.json" hidden>
+          </label>
+          <button id="save-btn" class="pill" type="button">저장</button>
+          <button id="clear-btn" class="pill pill-ghost" type="button">새로 쓰기</button>
+        </div>
+        <p id="editor-status" class="editor-status" aria-live="polite"></p>
+
+        <!-- 레코드판 플레이어 (리뷰 페이지와 같은 리소스) -->
+        <section id="audio-player" class="player" hidden>
+          <div class="platter">
+            <svg id="ring" class="ring" viewBox="0 0 100 100" aria-label="재생 위치" role="slider"
+                 aria-valuemin="0" aria-valuenow="0" tabindex="0">
+              <circle class="ring-track" cx="50" cy="50" r="47" pathLength="100"/>
+              <circle id="ring-progress" class="ring-progress" cx="50" cy="50" r="47" pathLength="100"/>
+              <circle class="ring-hit" cx="50" cy="50" r="47"/>
+              <g id="ring-markers"></g>
+            </svg>
+            <button id="vinyl" class="vinyl" type="button" aria-label="재생">
+              <img id="ap-thumb" alt="" draggable="false">
+            </button>
+            <div class="toast-layer" aria-live="polite"></div>
+          </div>
+
+          <p class="time-readout"><span id="ap-current">0:00</span> / <span id="ap-duration">0:00</span></p>
+
+          <div class="controls">
+            <button id="ap-repeat" class="icon-btn" type="button" aria-label="반복 재생" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+            <button id="ap-toggle" class="icon-btn play-btn" type="button" aria-label="재생">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.2v11.6c0 .8.9 1.3 1.6.8l9-5.8c.6-.4.6-1.3 0-1.7l-9-5.8C8.9 4.9 8 5.4 8 6.2z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+            </button>
+            <div class="volume">
+              <button id="ap-mute" class="icon-btn" type="button" aria-label="음소거" data-level="high">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="vol-speaker" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>
+                  <path class="vol-wave1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/>
+                  <path class="vol-wave2" d="M18 7a7 7 0 0 1 0 10"/>
+                  <path class="vol-x" d="M16 9.5l5 5M21 9.5l-5 5"/>
+                </svg>
+              </button>
+              <div class="volume-pop">
+                <input id="ap-volume" class="volume-range" type="range" min="0" max="1" step="0.01" value="1" aria-label="볼륨">
+              </div>
+            </div>
+          </div>
+          <audio id="audio" preload="metadata"></audio>
+
+          <p class="editor-hint">재생 중 <kbd>Space</kbd> → 일시정지하고 그 시점에 코멘트 작성</p>
+          <label class="check">
+            <input id="toast-preview" type="checkbox">
+            <span>코멘트 토스트 미리보기</span>
+          </label>
+        </section>
+      </div>
+
+      <!-- 오른쪽: 작성한 코멘트 -->
+      <aside id="notes" class="notes">
+        <h2 class="section-title notes-title" aria-label="코멘트">
+          <svg class="notes-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9C1.2 8.2 3.1 4.6 6.6 4.3c2-.2 3.8.9 5.4 2.8 1.6-1.9 3.4-3 5.4-2.8 3.5.3 5.4 3.9 4 7.2-1.9 4.4-9.4 9-9.4 9z"/></svg>
+          <span id="comment-count" class="comment-count"></span>
+        </h2>
+        <p id="empty-notes" class="empty-notes">아직 코멘트가 없어요</p>
+        <ol id="comment-list" class="comment-list"></ol>
+      </aside>
+    </div>
+    <footer class="site-footer">© 2026 · lovingly yours, lilina</footer>
+  </main>
+
+  <!-- 코멘트 입력 팝업 -->
+  <div id="comment-dialog" class="comment-dialog" hidden>
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-time">
+      <p id="dialog-time" class="dialog-time"></p>
+      <div class="emoji-bar">
+        <button class="emoji-btn" type="button" data-emoji="🤍" aria-label="하얀 하트 넣기">🤍</button>
+        <button class="emoji-btn" type="button" data-emoji="🥺" aria-label="삐엥 넣기">🥺</button>
+        <button class="emoji-btn" type="button" data-emoji="🥹" aria-label="글썽 넣기">🥹</button>
+        <button class="emoji-btn" type="button" data-emoji="👏" aria-label="박수 넣기">👏</button>
+        <button class="emoji-btn" type="button" data-emoji="✨" aria-label="반짝반짝 넣기">✨</button>
+      </div>
+      <textarea id="comment-input" class="comment-input" rows="3"
+                placeholder="코멘트 입력 · Enter 저장 · Shift+Enter 줄바꿈 · Esc 취소"></textarea>
+      <div class="dialog-actions">
+        <button id="dialog-delete" class="pill pill-ghost danger" type="button" hidden>삭제</button>
+        <span class="spacer"></span>
+        <button id="dialog-cancel" class="pill pill-ghost" type="button">취소</button>
+        <button id="dialog-save" class="pill pill-primary" type="button">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/editor.js"></script>
+</body>
+</html>

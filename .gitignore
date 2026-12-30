@@ -1,0 +1,42 @@
+# ── 빌드 산출물 (CI에서 생성) ──
+_site/
+reviews/index.json
+
+# ── 비밀 정보 ──
+.pwd
+.env
+.env.*
+*.pem
+*.key
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Node (로컬 도구용) ──
+node_modules/
+npm-debug.log*
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# ── 에디터 / 도구 ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.claude/settings.local.json
+
+# ── 기타 ──
+*.log
+*.tmp
+*.bak
