@@ -1,5 +1,9 @@
-# ── 빌드 산출물 (CI에서 생성) ──
+# ── 빌드 산출물 (CI에서 생성 / make dist) ──
 _site/
+dist/
+.tools/
+Makefile
+scripts/build_dist.py
 
 # ── 비밀 정보 ──
 .pwd

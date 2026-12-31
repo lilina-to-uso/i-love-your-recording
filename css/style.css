@@ -626,8 +626,17 @@ img { display: block; }
 }
 /* 아이콘과 팝업 사이 빈틈에서 hover 가 끊기지 않게 */
 .volume-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; }
-.volume:hover .volume-pop,
-.volume:focus-within .volume-pop {
+/* 마우스 환경은 hover/focus 로, 터치 환경은 .open(첫 탭) 으로 띄움 */
+@media (hover: hover) {
+  .volume:hover .volume-pop,
+  .volume:focus-within .volume-pop {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0) scale(1);
+    transition: opacity .25s var(--ease-out), transform .3s var(--ease-out), visibility 0s;
+  }
+}
+.volume.open .volume-pop {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0) scale(1);
